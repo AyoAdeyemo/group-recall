@@ -1,0 +1,93 @@
+27/04/2026, 17:37 - Group created by Amina Yusuf
+27/04/2026, 17:38 - Daniel Okafor joined using this group's invite link
+27/04/2026, 17:40 - Amina Yusuf: Welcome everyone to the project coordination group!
+27/04/2026, 17:41 - Chika Nwosu: Thank you for adding me.
+27/04/2026, 17:43 - +49 151 00000001: Hello everyone 👋
+27/04/2026, 17:45 - Daniel Okafor Glad to be here. Looking forward to working with you all.
+27/04/2026, 18:02 - Amina Yusuf: Our first planning meeting will be on Wednesday at 16:00.
+Please review the project outline before then.
+We will use this group to share updates and decisions.
+27/04/2026, 18:06 - Chika Nwosu: Sounds good. Is the meeting online or in person?
+27/04/2026, 18:08 - Amina Yusuf: It will be online. I will share the meeting link on Wednesday.
+27/04/2026, 18:10 - Daniel Okafor: Thanks!
+27/04/2026, 18:15 - +49 151 00000002: <Media omitted>
+27/04/2026, 18:16 - +49 151 00000002: I have shared the draft timeline.
+27/04/2026, 18:20 - Chika Nwosu: The second milestone may need more time because the data collection is not finished.
+27/04/2026, 18:22 - Amina Yusuf: Good point. Let's discuss that during the meeting.
+28/04/2026, 09:05 - Daniel Okafor: Has anyone received the updated access credentials?
+28/04/2026, 09:11 - Amina Yusuf: Not yet. I have contacted the administrator.
+28/04/2026, 09:15 - Chika Nwosu: I received mine this morning.
+28/04/2026, 09:18 - Daniel Okafor: Great, could you confirm whether the dashboard opens?
+28/04/2026, 09:21 - Chika Nwosu: Yes, it works now. The login issue is resolved.
+28/04/2026, 10:30 - Amina Yusuf: Meeting notes:
+- Confirm the project scope
+- Assign data-cleaning tasks
+- Agree on the next review date
+
+Please add anything I may have missed.
+28/04/2026, 10:34 - Daniel Okafor: We should also decide who will validate the final dataset.
+28/04/2026, 10:37 - Amina Yusuf: Agreed. Daniel will coordinate validation.
+29/04/2026, 14:02 - +49 151 00000001: Does anyone know where the latest dataset is stored?
+29/04/2026, 14:07 - Chika Nwosu: It is in the shared project folder under Data / Raw.
+29/04/2026, 14:09 - +49 151 00000001: Found it, thanks.
+29/04/2026, 15:45 - Daniel Okafor: I noticed three records with missing dates.
+Should I remove them or flag them for review?
+29/04/2026, 15:51 - Amina Yusuf: Please flag them first. Do not delete records until we understand why the dates are missing.
+29/04/2026, 16:03 - Chika Nwosu: Understood 👍
+30/04/2026, 08:12 - Amina Yusuf: Reminder: our review call starts at 16:00 today.
+30/04/2026, 08:14 - Daniel Okafor: <Media omitted>
+30/04/2026, 08:16 - Daniel Okafor: The chart shows the current data-quality results.
+30/04/2026, 16:05 - Chika Nwosu: I am on the call now.
+30/04/2026, 16:06 - Amina Yusuf: Joining in two minutes.
+30/04/2026, 16:42 - Daniel Okafor: We agreed to keep incomplete records and add a review_status column.
+30/04/2026, 16:43 - Amina Yusuf: Correct. I will update the task board.
+01/05/2026, 11:20 - Chika Nwosu: Happy new month everyone! 🎉
+01/05/2026, 11:24 - Daniel Okafor: Same to you!
+01/05/2026, 12:10 - Amina Yusuf: The next review is scheduled for 05/05/2026 at 15:30.
+01/05/2026, 12:12 - Chika Nwosu: Is that date confirmed?
+01/05/2026, 12:15 - Amina Yusuf: Yes, confirmed.
+02/05/2026, 09:00 - Daniel Okafor: I have uploaded the revised data dictionary.
+02/05/2026, 09:02 - Daniel Okafor: Please check the definitions for customer_id and event_date.
+02/05/2026, 09:08 - Chika Nwosu: The event_date definition looks clear to me.
+02/05/2026, 09:12 - +49 151 00000002: I think customer_id should be described as a pseudonymous identifier.
+02/05/2026, 09:20 - Amina Yusuf: Good suggestion. I will revise that wording.
+03/05/2026, 10:39 - +49 151 00000001: Alright. Thanks a lot
+03/05/2026, 10:45 - Daniel Okafor: Has the revised dictionary been added?
+03/05/2026, 10:49 - Amina Yusuf: Yes, it is now in the shared folder.
+03/05/2026, 11:02 - Chika Nwosu The updated definition is much clearer now.
+03/05/2026, 11:05 - Daniel Okafor: Agreed.
+03/05/2026, 13:30 - Amina Yusuf: We should avoid sharing personal data in screenshots.
+Please blur names, email addresses and phone numbers before posting.
+03/05/2026, 13:35 - Chika Nwosu: Absolutely. I will use the anonymised sample.
+04/05/2026, 08:55 - Daniel Okafor: I found a possible duplicate in the transaction table.
+04/05/2026, 09:01 - Amina Yusuf: Please compare the full record before marking it as a duplicate.
+04/05/2026, 09:06 - Daniel Okafor: Will do.
+04/05/2026, 09:30 - Chika Nwosu: This message was edited
+04/05/2026, 09:31 - Chika Nwosu: The validation script now checks duplicate transaction_id values.
+04/05/2026, 10:00 - Amina Yusuf: Thanks. Can you share the test results?
+04/05/2026, 10:05 - Chika Nwosu: <Media omitted>
+04/05/2026, 10:06 - Chika Nwosu: I attached the test summary.
+04/05/2026, 10:20 - Daniel Okafor: The script passed 18 of 20 test cases. Two need investigation.
+04/05/2026, 10:24 - Amina Yusuf: Please create issues for those two cases.
+04/05/2026, 10:27 - Daniel Okafor: Done.
+05/05/2026, 15:30 - Amina Yusuf: Starting the review meeting now.
+05/05/2026, 15:31 - Daniel Okafor: Present.
+05/05/2026, 15:32 - Chika Nwosu: Here too.
+05/05/2026, 16:10 - Amina Yusuf: Summary of decisions:
+1. Keep incomplete records and flag them for review.
+2. Validate duplicates using the full record, not transaction_id alone.
+3. Remove personal identifiers from screenshots.
+4. Review the two failing test cases before release.
+05/05/2026, 16:14 - Daniel Okafor: I will take ownership of the two failing tests.
+05/05/2026, 16:16 - Chika Nwosu: I will update the data dictionary.
+05/05/2026, 16:18 - Amina Yusuf: Perfect. Next check-in is Friday at 11:00.
+05/05/2026, 16:19 - +49 151 00000002: 👍
+06/05/2026, 09:00 - Daniel Okafor: Quick question: should the export include system notifications?
+06/05/2026, 09:07 - Amina Yusuf: Keep them in the raw parsed output, but classify them separately from user messages.
+06/05/2026, 09:10 - Chika Nwosu: That will make filtering easier.
+06/05/2026, 09:15 - Daniel Okafor: Agreed.
+06/05/2026, 11:45 - Amina Yusuf changed the group description
+06/05/2026, 11:46 - Amina Yusuf: The description now includes the project contact details.
+06/05/2026, 12:00 - Daniel Okafor: Final question: where should we document unresolved decisions?
+06/05/2026, 12:04 - Chika Nwosu: Add them to the Decisions section of the project wiki.
+06/05/2026, 12:08 - Amina Yusuf: Yes. I will create that section today.
