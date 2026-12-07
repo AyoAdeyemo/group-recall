@@ -1,5 +1,7 @@
 import re
 
+from matplotlib import lines
+
 MESSAGE_PATTERN = re.compile(
     r"^(?P<date>\d{1,2}/\d{1,2}/\d{2,4}),\s*"
     r"(?P<time>\d{1,2}:\d{2}(?:\s?[APap][Mm])?)"
@@ -53,17 +55,52 @@ def parse_timestamp(date, time):
     return None
 
 
-def parse_sender_and_message(content):
 
-    # Split at the first sender/message separator
+def extract_known_senders(lines):
+    """
+    Identify participant names from messages that contain
+    the standard ': ' sender/message separator.
+    """
+    known_senders = set()
+
+    for line in lines:
+        match = MESSAGE_PATTERN.match(line)
+
+        if not match:
+            continue
+
+        content = match.group("content")
+        sender, separator, _ = content.partition(": ")
+
+        if separator and sender.strip():
+            known_senders.add(sender.strip())
+
+    return sorted(known_senders, key=len, reverse=True)
+
+
+def parse_sender_and_message(content, known_senders):
+    """
+    Extract sender and message using the standard separator
+    or a recognised sender prefix.
+    """
+
+    # Standard WhatsApp sender/message separator
     sender, separator, message = content.partition(": ")
 
     if separator:
         return sender.strip(), message
 
-    # No reliable sender separator found.
-    # Preserve the complete content rather than guessing.
+    # Fallback: match a known sender at the beginning
+    # of the message content.
+    for known_sender in known_senders:
+        prefix = known_sender + " "
+
+        if content.startswith(prefix):
+            return known_sender, content[len(prefix):]
+
+    # Preserve content if sender cannot be identified safely.
     return None, content
+
 
 
 def parse_whatsapp_txt(file_path):
@@ -73,13 +110,32 @@ def parse_whatsapp_txt(file_path):
     records = []
     current_message = None
 
-    with file_path.open(
-        "r",
-        encoding="utf-8-sig",
-        errors="replace"
-    ) as file:
+    lines = file_path.read_text(
+    encoding="utf-8-sig",
+    errors="replace"
+    ).splitlines()
 
-        for line_number, line in enumerate(file, start=1):
+    known_senders = extract_known_senders(lines)
+
+    print("Known senders:", known_senders)
+
+    print(
+        "Daniel test:",
+        parse_sender_and_message(
+            "Daniel Okafor Glad to be here. Looking forward to working with you all.",
+            known_senders
+        )
+    )
+
+    print(
+        "Chika test:",
+        parse_sender_and_message(
+            "Chika Nwosu The updated definition is much clearer now.",
+            known_senders
+        )
+    )
+
+    for line_number, line in enumerate(lines, start=1):
 
             line = line.rstrip("\r\n")
 
@@ -98,7 +154,8 @@ def parse_whatsapp_txt(file_path):
                 timestamp = parse_timestamp(date, time)
 
                 sender, message = parse_sender_and_message(
-                    content
+                content,
+                known_senders
                 )
 
                 current_message = {
