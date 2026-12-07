@@ -1,0 +1,9 @@
+
+query_id,question,expected_context_ids,expected_answer
+Q001,Where is the latest dataset stored?,CTX_0004,The dataset is in the shared project folder under Data/Raw.
+Q002,How should records with missing dates be handled?,CTX_0005;CTX_0008;CTX_0016,Keep incomplete records and flag them for review rather than deleting them.
+Q003,How should duplicate transaction records be validated?,CTX_0014;CTX_0016,Compare the full record rather than relying on transaction_id alone.
+Q004,What privacy precautions were agreed for screenshots?,CTX_0013;CTX_0016,Blur personal identifiers such as names emails and phone numbers; use anonymised samples.
+Q005,Who is responsible for investigating the two failing test cases?,CTX_0016,Daniel is responsible for investigating the two failing test cases.
+Q006,What was clarified in the revised data dictionary?,CTX_0011;CTX_0012,The customer_id should be a pseudonymous identifier and the event_date definition was clarified.
+Q007,Was the dashboard login problem resolved?,CTX_0002,Yes Chika confirmed that the dashboard opened and the login issue was resolved.

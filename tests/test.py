@@ -1,10 +1,10 @@
 import polars as pl
 
 df = pl.read_csv(
-    "data/processed/whatsapp_messages_with_context.csv",
+    "data/processed/retrieval_messages.csv",
     try_parse_dates=True
 )
 
-print(df.schema)
-print(df.head(5))
-print(df.group_by("message_type").len())
+print(df.shape)
+print(df.head(10))
+print(df.group_by("parse_status").len())
